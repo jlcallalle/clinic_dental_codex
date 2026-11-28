@@ -1,5 +1,7 @@
 # Codex Dental — Vue y Nuxt
 
+Ubicación principal: `D:\CODEX\codex-dental`. Los cambios y las verificaciones del proyecto se realizan en esta carpeta.
+
 Reconstrucción local con Nuxt 4, Vue 3 y TypeScript. Incluye inicio, pacientes, agenda y odontograma con componentes Vue y estado reactivo.
 
 ## Ejecutar
@@ -26,7 +28,7 @@ npm run preview
 | Vue 3 | Interfaz, componentes `.vue`, formularios y estado reactivo mediante Composition API. |
 | Nuxt 4 | Estructura de la aplicación, importaciones automáticas, configuración, desarrollo y compilación. |
 | TypeScript | Tipos para pacientes, citas y hallazgos, y lógica de los componentes y composables. |
-| Vue Router 4 | Navegación entre pantallas mediante parámetros de URL, como `?page=patients`, `?page=agenda` y `?page=dental`. |
+| Vue Router 4 | Navegación por rutas como `/patients`, `/agenda` y `/dental`, con redirección de los enlaces antiguos con `?page=`. |
 | CSS | Estilos globales, diseño adaptable y temas de la interfaz. |
 | SVG | Representación interactiva de las arcadas y piezas del odontograma. La vista con volumen es una ilustración, no un modelo 3D real. |
 | localStorage | Persistencia temporal del prototipo en el navegador; se reemplazará por la persistencia centralizada en Supabase. |
@@ -87,10 +89,15 @@ El servidor de desarrollo y la vista previa usan el mismo puerto: ejecuta uno a 
 
 ## Estructura
 
-- app/app.vue: interfaz, navegación Vue Router y formularios Vue.
+- app/app.vue: entrada de páginas Nuxt.
+- app/pages/[[page]].vue: interfaz, navegación por rutas y formularios Vue; incluye `/patients/new`.
+- app/utils/navigation.ts: páginas disponibles y sus rutas.
+- app/middleware/legacy-pages.global.ts: redirección de enlaces antiguos con `?page=`.
 - app/components/DentalChart.vue: piezas, superficies y registro de hallazgos.
 - app/components/DentalArch.vue: arcadas SVG interactivas con volumen simulado.
 - app/composables/useDental.ts: tipos, estado compartido y persistencia local.
 - app/assets/css/main.css: estilos basados en las capturas.
 
 Conserva los datos anteriores de localStorage bajo la clave dental-local-v1 si se abre en el mismo navegador y origen http://localhost:4173. No conecta con producción. Es un prototipo sin autenticación ni base de datos de servidor; no usar todavía para historias clínicas reales. Facturación y módulos sin capturas quedan pendientes. La vista 3D es una ilustración, no un modelo tridimensional.
+
+El registro de pacientes se abre como página en `/patients/new`, desde Inicio o Pacientes. Incluye datos personales y de contacto, estado de alergias y pagador; al registrar o cancelar vuelve al listado. Los campos adicionales se guardan en el mismo almacenamiento local, conservando la compatibilidad con pacientes anteriores.

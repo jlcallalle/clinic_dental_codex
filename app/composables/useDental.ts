@@ -1,4 +1,4 @@
-export interface Patient { id: string; name: string; surname: string; document: string; birth: string; phone: string; hc: string }
+export interface Patient { id: string; name: string; surname: string; document: string; birth: string; phone: string; hc: string; documentType?: string; sex?: string; status?: string; allergyStatus?: string; email?: string; address?: string; payer?: string; payerName?: string; payerDocument?: string }
 export interface Appointment { id: string; patient: string; date: string; time: string; reason: string; professional: string }
 export interface Finding { id: string; patient: string; tooth: number; condition: string; surfaces: string[]; notes: string; mode: string; date: string; procedure?: string; professional?: string; status?: 'Planificado' }
 export interface DentalData { patients: Patient[]; appointments: Appointment[]; findings: Finding[]; rooms: string[] }
