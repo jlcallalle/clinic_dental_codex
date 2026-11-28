@@ -1,6 +1,6 @@
 export interface Patient { id: string; name: string; surname: string; document: string; birth: string; phone: string; hc: string }
 export interface Appointment { id: string; patient: string; date: string; time: string; reason: string; professional: string }
-export interface Finding { id: string; patient: string; tooth: number; condition: string; surfaces: string[]; notes: string; mode: string; date: string }
+export interface Finding { id: string; patient: string; tooth: number; condition: string; surfaces: string[]; notes: string; mode: string; date: string; procedure?: string; professional?: string; status?: 'Planificado' }
 export interface DentalData { patients: Patient[]; appointments: Appointment[]; findings: Finding[]; rooms: string[] }
 export const localDate = (d = new Date()) => d.toLocaleDateString('en-CA', { timeZone: 'America/Lima' })
 export const dateLabel = (d: string) => new Date(d + 'T12:00:00').toLocaleDateString('es-PE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })
