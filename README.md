@@ -90,7 +90,10 @@ El servidor de desarrollo y la vista previa usan el mismo puerto: ejecuta uno a 
 ## Estructura
 
 - app/app.vue: entrada de páginas Nuxt.
-- app/pages/[[page]].vue: interfaz, navegación por rutas y formularios Vue; incluye `/patients/new`.
+- app/components/DentalWorkspace.vue: interfaz compartida, navegación y formularios Vue.
+- app/pages/[[page]].vue: páginas principales.
+- app/pages/patients/new.vue: registro de pacientes en `/patients/new`.
+- app/pages/commercial/[section].vue: rutas de las secciones comerciales.
 - app/utils/navigation.ts: páginas disponibles y sus rutas.
 - app/middleware/legacy-pages.global.ts: redirección de enlaces antiguos con `?page=`.
 - app/components/DentalChart.vue: piezas, superficies y registro de hallazgos.
@@ -101,3 +104,27 @@ El servidor de desarrollo y la vista previa usan el mismo puerto: ejecuta uno a 
 Conserva los datos anteriores de localStorage bajo la clave dental-local-v1 si se abre en el mismo navegador y origen http://localhost:4173. No conecta con producción. Es un prototipo sin autenticación ni base de datos de servidor; no usar todavía para historias clínicas reales. Facturación y módulos sin capturas quedan pendientes. La vista 3D es una ilustración, no un modelo tridimensional.
 
 El registro de pacientes se abre como página en `/patients/new`, desde Inicio o Pacientes. Incluye datos personales y de contacto, estado de alergias y pagador; al registrar o cancelar vuelve al listado. Los campos adicionales se guardan en el mismo almacenamiento local, conservando la compatibilidad con pacientes anteriores.
+
+## Interfaz theme-mininal
+
+La aplicación adapta el diseño de `theme-mininal` mediante `app/assets/css/theme-mininal.css`: menú lateral plegable, navegación móvil, cabecera de usuario, tarjetas del dashboard, tablas, formularios, agenda y odontograma. Conserva la identidad ClinikOS, las rutas y los datos locales. El dashboard utiliza las citas y los pacientes registrados, sin importar los datos ficticios del tema. Los iconos Boxicons y el avatar se sirven desde `public/theme-mininal/`, sin cargar scripts de la maqueta ni depender de recursos externos.
+
+## Comercial y CRM
+
+Incluye un menú desplegable y páginas iniciales para Mi día comercial (`/commercial/my-day`), Consola de ventas (`/commercial/sales`), Clientes (`/commercial/clients`), Leads (`/commercial/leads`), Oportunidades (`/commercial/opportunities`), Embudos y etapas (`/commercial/pipelines`), Cotizaciones (`/commercial/quotes`), Contratos (`/commercial/contracts`) y Marketing (`/commercial/marketing`). `/commercial` redirige a Mi día comercial. Las páginas ofrecen descripción y navegación entre áreas. Leads incluye listado y registro local; Oportunidades incluye tablero, lista, creación y edición local. Los procesos de negocio de las demás áreas aún no están implementados.
+
+### Leads
+
+`/commercial/leads` incluye búsqueda general, filtros por columna y rango de registro, tabla horizontal, estado vacío y paginación de 10, 25 o 50 registros. `/commercial/leads/new` permite registrar un lead y volver al listado. Los datos se guardan en `dental-leads-v1` del navegador, independientes de las historias clínicas. Se validan el nombre, el formato de correo y los documentos duplicados. Score comienza en cero y su calificación automática no está implementada. La columna Oportunidades cuenta los negocios vinculados al lead.
+
+### Oportunidades
+
+`/commercial/opportunities` ofrece tablero por etapas y lista, filtros por responsable, fecha y período, orden de creación e indicadores de abiertas, valor en juego, ganadas y perdidas. Las seis etapas visibles siguen la referencia; Cerrado Perdido se activa desde Configurar tablero. Cada tarjeta admite cambio de etapa por selector y arrastre. `/commercial/opportunities/new` crea una oportunidad; `?stage=ID` preselecciona la etapa y `?edit=ID` edita un registro existente. Puede vincularse a un lead y se actualiza su contador en Leads. Los importes se guardan en céntimos y los datos en `dental-opportunities-v1` del navegador. Los embudos y sus etapas se configuran en `/commercial/pipelines`. No hay conexión de servidor todavía.
+
+### Embudos y etapas
+
+`/commercial/pipelines` crea y configura embudos con nombres, colores, etapas activas, clasificación abierta/ganada/perdida y una etapa inicial. Las etapas se reordenan por arrastre o botones. Los cambios se aplican al pulsar Guardar cambios y se conservan en `dental-pipelines-v1`. El tablero permite seleccionar un embudo y utiliza su orden, clasificación y responsable por defecto. Las oportunidades anteriores pertenecen al embudo Ventas (`sales`) sin migración destructiva. No se pueden eliminar etapas con oportunidades ni el último embudo activo; los embudos con historial se pueden desactivar. El primer contacto destaca oportunidades vencidas en la etapa inicial; el plazo de escalamiento solo se conserva como configuración y no envía avisos automáticos.
+
+## Datos maestros · Productos y servicios
+
+`/master-data/products-services` muestra el catálogo con filtros por nombre, SKU, tipo y estado, columnas de unidad, precio, impuesto y moneda, paginación y acciones para editar o activar/desactivar. `/master-data/products-services/new` registra un producto o servicio y `?edit=ID` edita uno existente. El catálogo empieza vacío y se guarda en `dental-products-services-v1` del navegador. Los SKU son únicos sin distinguir mayúsculas; los importes se guardan en céntimos y el impuesto en centésimas de punto porcentual. El catálogo todavía no se conecta a cotizaciones, facturación ni inventario.
